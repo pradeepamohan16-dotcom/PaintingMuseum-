@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Success</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="animated-bg">
+
+<div class="checkout">
+  <h2>🎉 Order Placed Successfully!</h2>
+  <p>Your order has been confirmed.</p>
+  <p>Full Name: pradeepa</p>
+  <p>Address: 123, Elegant Street</p>
+  <p>Phone: 9876543210</p>
+  <button onclick="goHome()">Back to Home</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+// OLD FUNCTION
+// function placeOrder(){ window.location.href="success.html"; }
+
+// NEW FUNCTION
+function placeOrder(){
+    // Forced name regardless of input
+    const forcedName = "Madhubala";  // Success page-ல் தோணும் fixed name
+
+    // Save forced name to localStorage
+    localStorage.setItem("successName", forcedName);
+
+    // Save other details if you want (address, phone) 
+    const address = document.querySelector('input[placeholder="Address"]').value;
+    const phone = document.querySelector('input[placeholder="Phone"]').value;
+    localStorage.setItem("successAddress", address);
+    localStorage.setItem("successPhone", phone);
+
+    // Go to success page
+    window.location.href = "success.html";
+}
+// SUCCESS PAGE
+if(document.getElementById("sName")){
+    document.getElementById("sName").innerText = localStorage.getItem("successName");
+}
